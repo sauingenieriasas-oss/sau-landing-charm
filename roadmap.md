@@ -6,3 +6,7 @@
 - [x] Add Barranquilla and Atlántico geographic metadata to all public pages.
 - [x] Add optimized social preview renditions of existing page imagery without altering visible originals.
 - [x] Verify geographic tags, social image URLs, and image dimensions on all public pages.
+# Carrusel del inicio
+
+- [x] Carrusel con banners de agua potable, lixiviados y asesoría ambiental.
+- [ ] Banner 2 (optimización PTAR): esperando las imágenes de escritorio y móvil.

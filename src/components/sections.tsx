@@ -27,7 +27,7 @@ import {
   Waves,
 } from "lucide-react";
 
-import bannerImg from "@/assets/banner-inicio-sau.png.asset.json";
+import { HeroCarousel } from "@/components/HeroCarousel";
 import equipoImg from "@/assets/equipo-sau.jpg.asset.json";
 import lixiviados1Img from "@/assets/lixiviados-1.png.asset.json";
 import lixiviados2Img from "@/assets/lixiviados-2.png.asset.json";
@@ -75,47 +75,11 @@ function SectionLabel({ children }: { children: string }) {
 export function HeroSection() {
   return (
     <section className="bg-background">
-      <div className="relative w-full">
-        <img
-          src={bannerImg.url}
-          alt="SAU Ingeniería — planta industrial de tratamiento de agua"
-          width={1727}
-          height={907}
-          className="block h-auto w-full"
-        />
-
-        <div className="mx-auto max-w-7xl px-4 py-10 lg:absolute lg:inset-x-0 lg:bottom-0 lg:px-8 lg:pb-[3%]">
-          <div className="max-w-xl rounded-lg lg:max-w-md lg:bg-background/70 lg:p-6 lg:backdrop-blur-sm">
-            <h1 className="text-3xl font-extrabold uppercase leading-[1.12] text-navy sm:text-4xl">
-              INGENIERÍA QUE TRANSFORMA PROBLEMAS EN SOLUCIONES
-            </h1>
-            <div className="mt-5 flex gap-1">
-              <span className="h-1 w-14 bg-primary" />
-              <span className="h-1 w-10 bg-primary-mid" />
-              <span className="h-1 w-6 bg-lime" />
-            </div>
-            <p className="mt-5 text-base text-muted-foreground">
-              Mejoramos el rendimiento de tu planta{" "}
-              <strong className="font-semibold text-primary">sin necesidad de cambiarla</strong>, multiplicando su
-              eficiencia, reduciendo costos y asegurando el cumplimiento ambiental.
-            </p>
-            <div className="mt-7 flex flex-wrap gap-4">
-              <Link
-                to="/contacto"
-                className="inline-flex items-center gap-2 rounded-md bg-primary px-6 py-3 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary-dark"
-              >
-                Solicitar asesoría <ArrowRight className="h-4 w-4" />
-              </Link>
-              <Link
-                to="/servicios"
-                className="inline-flex items-center gap-2 rounded-md border border-border bg-background px-6 py-3 text-sm font-semibold text-navy transition-colors hover:bg-accent"
-              >
-                Ver servicios <ArrowRight className="h-4 w-4" />
-              </Link>
-            </div>
-          </div>
-        </div>
-      </div>
+      <h1 className="sr-only">
+        Ingeniería que transforma problemas en soluciones: tratamiento de agua, aguas residuales y lixiviados en
+        Colombia
+      </h1>
+      <HeroCarousel />
 
       <div className="mx-auto grid max-w-7xl gap-6 px-4 py-12 sm:grid-cols-3 lg:px-8">
         {[

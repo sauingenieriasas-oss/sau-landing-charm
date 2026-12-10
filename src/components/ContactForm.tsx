@@ -3,7 +3,7 @@ import { ArrowRight } from "lucide-react";
 
 import { CONTACT, SERVICES, whatsappLink } from "@/lib/site";
 
-export function ContactForm() {
+export function ContactForm({ defaultService }: { defaultService?: string | undefined }) {
   const [sent, setSent] = useState(false);
 
   function buildMessage(data: FormData) {
@@ -42,6 +42,8 @@ export function ContactForm() {
           Servicio de interés
           <select
             name="servicio"
+            key={defaultService ?? "none"}
+            defaultValue={defaultService}
             className="mt-1 w-full rounded-md border border-input bg-background px-3 py-2 text-sm text-foreground outline-none focus:border-primary"
           >
             {SERVICES.map((s) => (
@@ -49,6 +51,7 @@ export function ContactForm() {
                 {s.title}
               </option>
             ))}
+            <option value="Tratamiento de lixiviados">Tratamiento de lixiviados</option>
             <option value="Otro">Otro</option>
           </select>
         </label>

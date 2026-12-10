@@ -4,9 +4,12 @@ import socialImage from "@/assets/sau-contacto-social.jpg.asset.json";
 
 import { ContactForm } from "@/components/ContactForm";
 import { WhatsappGlyph } from "@/components/SiteHeader";
+import { SERVICE_PARAM_TO_OPTION } from "@/lib/hero-banners";
 import { CONTACT, whatsappLink } from "@/lib/site";
 
 export const Route = createFileRoute("/contacto")({
+  validateSearch: (search: Record<string, unknown>): { servicio?: string } =>
+    typeof search["servicio"] === "string" ? { servicio: search["servicio"] } : {},
   head: () => ({
     meta: [
       { title: "Contacto | SAU Ingeniería" },
@@ -38,6 +41,7 @@ export const Route = createFileRoute("/contacto")({
 });
 
 function ContactoPage() {
+  const { servicio } = Route.useSearch();
   return (
     <div>
       <section className="bg-navy py-14 text-navy-foreground">
@@ -80,7 +84,8 @@ function ContactoPage() {
                   <MapPin className="h-4 w-4 text-primary" /> {CONTACT.address}
                 </li>
                 <li className="flex items-center gap-3">
-                  <MapPin className="h-4 w-4 text-primary" /> Presencia en gran parte de {CONTACT.city}
+                  <MapPin className="h-4 w-4 text-primary" /> Presencia en gran parte de{" "}
+                  {CONTACT.city}
                 </li>
               </ul>
             </div>
@@ -101,7 +106,7 @@ function ContactoPage() {
             </a>
           </div>
 
-          <ContactForm />
+          <ContactForm defaultService={servicio ? SERVICE_PARAM_TO_OPTION[servicio] : undefined} />
         </div>
       </section>
     </div>

@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { HERO_BANNERS } from "@/lib/hero-banners";
 import socialImage from "@/assets/sau-inicio-social.jpg.asset.json";
 
 import {
@@ -46,7 +47,25 @@ export const Route = createFileRoute("/")({
       { name: "twitter:image", content: `https://sauingenieria.co${socialImage.url}` },
       { name: "twitter:image:alt", content: "SAU Ingeniería — tratamiento de agua" },
     ],
-    links: [{ rel: "canonical", href: "https://sauingenieria.co/" }],
+    links: [
+      { rel: "canonical", href: "https://sauingenieria.co/" },
+      {
+        rel: "preload",
+        as: "image",
+        href: HERO_BANNERS[0]!.mobile,
+        imageSrcSet: HERO_BANNERS[0]!.mobile,
+        media: "(max-width: 767px)",
+        fetchPriority: "high",
+      },
+      {
+        rel: "preload",
+        as: "image",
+        href: HERO_BANNERS[0]!.desktop,
+        imageSrcSet: HERO_BANNERS[0]!.desktop,
+        media: "(min-width: 768px)",
+        fetchPriority: "high",
+      },
+    ],
     scripts: [
       {
         type: "application/ld+json",
